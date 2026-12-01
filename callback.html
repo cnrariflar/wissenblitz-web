@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"><title>KARAKARTAL OAuth</title><style>body{font:18px system-ui;max-width:640px;margin:40px auto;padding:20px}button,textarea{font:inherit;width:100%;box-sizing:border-box;margin:12px 0;padding:12px}textarea{height:110px}</style></head><body><h1>KARAKARTAL – TikTok</h1><p id="status">OAuth dönüş sayfası hazır.</p><div id="panel" hidden><p>Adresi kopyalayıp yalnızca Termux içindeki Tam callback URL alanına yapıştırın.</p><textarea id="url" readonly aria-label="Callback URL"></textarea><button id="copy">Bağlantıyı kopyala</button></div><script>
+const p=new URLSearchParams(location.search);
+const s=document.getElementById('status');
+if(p.has('error')){s.textContent='TikTok yetkilendirmesi başarısız veya iptal edildi.';}
+else if(p.get('code')&&p.get('state')){s.textContent='Yetkilendirme dönüşü alındı. Token bağlantısı henüz doğrulanmadı.';document.getElementById('panel').hidden=false;const u=document.getElementById('url');u.value=location.href;document.getElementById('copy').onclick=async()=>{try{await navigator.clipboard.writeText(u.value);s.textContent='Kopyalandı. Termux uygulamasına dönün.';}catch(e){u.focus();u.select();s.textContent='Seçili adresi manuel kopyalayın.';}};}
+</script></body></html>
